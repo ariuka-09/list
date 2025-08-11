@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bulma@1.0.4/css/bulma.min.css"
+    />
+  </head>
+  <body>
+    <button class="button" onclick="print_all()">All</button>
+    <button class="button" onclick="print_adult()">Adult</button>
+    <button class="button" onclick="print_underage()">Underage</button>
+    <button class="button" onclick="print_male()">Male</button>
+    <button class="button" onclick="print_female()">Female</button>
+
+    <table class="table is-striped is-bordered is-fullwidth">
+      <thead>
+        <tr>
+          <th>Index</th>
+          <th>names</th>
+          <th>surnames</th>
+          <th>email</th>
+          <th>work</th>
+          <th>age</th>
+          <th>gender</th>
+        </tr>
+      </thead>
+      <tbody id="something"></tbody>
+    </table>
+  </body>
+  <script>
+    let k = 1;
+    const mongolianWorkers = [
+      {
+        firstName: "Бат",
+        lastName: "Эрдэнэ",
+        email: "bat.erdene@example.com",
+        work: "Программист",
+        age: 23,
+        gender: "Эр",
+      },
+      {
+        firstName: "Түмэн",
+        lastName: "Жаргал",
+        email: "tumen.jargal@example.com",
+        work: "График дизайнер",
+        age: 19,
+        gender: "Эр",
+      },
+      {
+        firstName: "Энх",
+        lastName: "Амгалан",
+        email: "enkh.amgalan@example.com",
+        work: "Багш",
+        age: 28,
+        gender: "Эм",
+      },
+      {
+        firstName: "Билэгт",
+        lastName: "Эрдэнэбат",
+        email: "bilegt.erdenebat@example.com",
+        work: "Эмч",
+        age: 26,
+        gender: "Эр",
+      },
+      {
+        firstName: "Мөнх",
+        lastName: "Эрдэнэ",
+        email: "munkh.erdene@example.com",
+        work: "Барилгын инженер",
+        age: 21,
+        gender: "Эр",
+      },
+      {
+        firstName: "Оюун",
+        lastName: "Эрдэнэ",
+        email: "oyun.erdene@example.com",
+        work: "Сувилагч",
+        age: 30,
+        gender: "Эм",
+      },
+      {
+        firstName: "Ганзориг",
+        lastName: "Түвшин",
+        email: "ganzorig.tuvshin@example.com",
+        work: "Фотограф",
+        age: 17,
+        gender: "Эр",
+      },
+      {
+        firstName: "Содном",
+        lastName: "Эрдэнэбаяр",
+        email: "sodnom.erdenebayar@example.com",
+        work: "Тогооч",
+        age: 29,
+        gender: "Эр",
+      },
+      {
+        firstName: "Алтан",
+        lastName: "Цэцэг",
+        email: "altan.tsetseg@example.com",
+        work: "Сэтгүүлч",
+        age: 25,
+        gender: "Эм",
+      },
+      {
+        firstName: "Баяр",
+        lastName: "Мөнх",
+        email: "bayar.munkh@example.com",
+        work: "Хуульч",
+        age: 16,
+        gender: "Эр",
+      },
+    ];
+
+    let output = ``;
+    function print_all() {
+      output = ``;
+      k = 1;
+      for (let i = 0; i < mongolianWorkers.length; i++) {
+        output += rowGenerator(mongolianWorkers[i]);
+      }
+      print();
+    }
+
+    function print_adult() {
+      output = ``;
+      k = 1;
+      for (let i = 0; i < mongolianWorkers.length; i++) {
+        if (mongolianWorkers[i].age >= 21) {
+          output += rowGenerator(mongolianWorkers[i]);
+        }
+      }
+      print();
+    }
+    function print_underage() {
+      output = ``;
+      k = 1;
+      for (let i = 0; i < mongolianWorkers.length; i++) {
+        if (mongolianWorkers[i].age < 21) {
+          output += rowGenerator(mongolianWorkers[i]);
+        }
+      }
+      print();
+    }
+    function print_male() {
+      k = 1;
+      output = ``;
+      for (let i = 0; i < mongolianWorkers.length; i++) {
+        if (mongolianWorkers[i].gender == "Эр") {
+          output += rowGenerator(mongolianWorkers[i]);
+        }
+      }
+      print();
+    }
+    function print_female() {
+      k = 1;
+      output = ``;
+      for (let i = 0; i < mongolianWorkers.length; i++) {
+        if (mongolianWorkers[i].gender == "Эм") {
+          output += rowGenerator(mongolianWorkers[i]);
+        }
+      }
+      print();
+    }
+    function rowGenerator(mongolianWorkers) {
+      //   let k = 1;
+      const row = ` <tr>
+                    <td> ${k} </td>
+                    <td> ${mongolianWorkers.firstName} </td>
+                    <td> ${mongolianWorkers.lastName} </td>
+                    <td> ${mongolianWorkers.email} </td>
+                    <td> ${mongolianWorkers.work} </td>
+                    <td> ${mongolianWorkers.age} </td>
+                    <td> ${mongolianWorkers.gender} </td>
+                    </tr>
+                    `;
+      k++;
+      return row;
+    }
+    function print() {
+      document.getElementById("something").innerHTML = output;
+    }
+    print_all();
+  </script>
+</html>

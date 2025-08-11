@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Mongolian Names</title>
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bulma@1.0.4/css/bulma.min.css"
+    />
+  </head>
+  <body class="section">
+    <div class="container">
+      <h1 class="title has-text-centered">Монгол хүмүүсийн нэрс</h1>
+
+      <table class="table is-bordered is-striped is-hoverable is-fullwidth">
+        <thead>
+          <tr>
+            <th>Овог</th>
+            <th>Нэр</th>
+          </tr>
+        </thead>
+        <tbody id="names"></tbody>
+      </table>
+    </div>
+
+    <script>
+      const mongolianWorkers = [
+        {
+          firstName: "Бат",
+          lastName: "Эрдэнэ",
+          email: "bat.erdene@example.com",
+          work: "Программист",
+          age: 23,
+          gender: "Эр",
+        },
+        {
+          firstName: "Түмэн",
+          lastName: "Жаргал",
+          email: "tumen.jargal@example.com",
+          work: "График дизайнер",
+          age: 19,
+          gender: "Эр",
+        },
+        {
+          firstName: "Энх",
+          lastName: "Амгалан",
+          email: "enkh.amgalan@example.com",
+          work: "Багш",
+          age: 28,
+          gender: "Эм",
+        },
+        {
+          firstName: "Билэгт",
+          lastName: "Эрдэнэбат",
+          email: "bilegt.erdenebat@example.com",
+          work: "Эмч",
+          age: 26,
+          gender: "Эр",
+        },
+        {
+          firstName: "Мөнх",
+          lastName: "Эрдэнэ",
+          email: "munkh.erdene@example.com",
+          work: "Барилгын инженер",
+          age: 21,
+          gender: "Эр",
+        },
+        {
+          firstName: "Оюун",
+          lastName: "Эрдэнэ",
+          email: "oyun.erdene@example.com",
+          work: "Сувилагч",
+          age: 30,
+          gender: "Эм",
+        },
+        {
+          firstName: "Ганзориг",
+          lastName: "Түвшин",
+          email: "ganzorig.tuvshin@example.com",
+          work: "Фотограф",
+          age: 17,
+          gender: "Эр",
+        },
+        {
+          firstName: "Содном",
+          lastName: "Эрдэнэбаяр",
+          email: "sodnom.erdenebayar@example.com",
+          work: "Тогооч",
+          age: 29,
+          gender: "Эр",
+        },
+        {
+          firstName: "Алтан",
+          lastName: "Цэцэг",
+          email: "altan.tsetseg@example.com",
+          work: "Сэтгүүлч",
+          age: 25,
+          gender: "Эм",
+        },
+        {
+          firstName: "Баяр",
+          lastName: "Мөнх",
+          email: "bayar.munkh@example.com",
+          work: "Хуульч",
+          age: 16,
+          gender: "Эр",
+        },
+      ];
+
+      const tableBody = document.getElementById("names");
+
+      mongolianPeople.forEach((person) => {
+        const row = document.createElement("tr");
+        row.innerHTML = `
+          <td>${person.lastName}</td>
+          <td>${person.firstName}</td>
+        `;
+        tableBody.appendChild(row);
+      });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,8 @@
+.table {
+  display: flex;
+  gap: 20px;
+}
+body {
+  display: flex;
+  justify-content: center;
+}
